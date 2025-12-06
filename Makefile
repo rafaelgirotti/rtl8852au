@@ -19,6 +19,10 @@ GCC_VER_49 := $(shell echo `$(CC) -dumpversion | cut -f1-2 -d.` \>= 4.9 | bc )
 
 EXTRA_CFLAGS += -I$(src)/include
 
+# Ensure kernel build sees this repo's include directory when invoked
+# as an external module (kernel build may run from another CWD).
+EXTRA_CFLAGS += -I$(PWD)/include
+
 EXTRA_LDFLAGS += --strip-debug
 
 CONFIG_AUTOCFG_CP = n
